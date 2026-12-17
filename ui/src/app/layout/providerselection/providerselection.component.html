@@ -1,31 +1,132 @@
 <div [@routerTransition]>
-  <div class="container-fluid">
-    <ngb-carousel>
-      @for (slider of sliders; track slider) {
-        <ng-template ngbSlide>
-          <div>
-            <a href="{{slider.url}}" target="_blank">
-              <img [src]="slider.imagePath" alt="Application: {{slider.text}}"/>
-            </a>
-          </div>
-          <div class="carousel-caption">
-            <h3>{{slider.label}}</h3>
-            <p>{{slider.text}}</p>
-          </div>
-        </ng-template>
-      }
-    </ngb-carousel>
-  </div>
-  <hr>
+  <!-- Introduction and search -->
+  <section class="app-intro">
     <div class="container-fluid">
-      @if (sources) {
+      <div class="intro-content">
+        <h1>Discover Geoscience Research Tools</h1>
+        <p>
+          Explore research applications, tools and services from AuScope
+          and the wider geoscience community, available through the
+          Australian Virtual Research Environment (AVRE).
+        </p>
+        <div class="search-container">
+          <i class="fa fa-search" aria-hidden="true"></i>
+          <input
+            type="search"
+            class="form-control"
+            placeholder="Search applications and providers..."
+            aria-label="Search applications and providers"
+            [value]="searchTerm()"
+            (input)="onSearch($event)"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main content -->
+  <section class="applications-section">
+    <div class="container-fluid">
+      @if (!isSearching()) {
+        <!-- Browse mode: show all providers -->
+        <div class="applications-heading">
+          <h2>Browse Providers</h2>
+          <span class="application-count">
+            {{ sources().length }} providers
+          </span>
+        </div>
+
         <div class="providers-grid">
-          @for (source of sources; track source) {
-            <app-provider-card [pInfoMessage]="source.infoMessage" [infoLink]="source.infoUrl" [bgClass]="source.colourClass" [icon]="source.icon" [count]="source.numberModels" [label]="source.name" [providerPath]="source.providerPath"
-                [srcUrl]="source.models?.length === 1 ? source.models[0].srcUrl : ''">
+          @for (source of sources(); track source) {
+            <app-provider-card
+              [pInfoMessage]="source.infoMessage"
+              [infoLink]="source.infoUrl"
+              [bgClass]="source.colourClass"
+              [icon]="source.icon"
+              [count]="source.numberModels"
+              [label]="source.name"
+              [providerPath]="source.providerPath"
+              [srcUrl]="source.models?.length === 1 ? source.models[0].srcUrl : ''">
             </app-provider-card>
           }
         </div>
+
+      } @else {
+
+        <!-- Search mode -->
+        <div class="applications-heading">
+          <h2>Search Results</h2>
+          <button
+            type="button"
+            class="btn btn-link"
+            (click)="clearSearch()">
+            Clear search
+          </button>
+        </div>
+
+        @if (hasSearchResults()) {
+          <!-- Matching applications -->
+          @if (matchingApplications().length > 0) {
+            <div class="results-section">
+              <h3>
+                Applications
+                <span class="result-count">
+                  ({{ matchingApplications().length }})
+                </span>
+              </h3>
+
+              <div class="models-grid">
+                @for (application of matchingApplications(); track application) {
+                  <app-model-card
+                    [label]="application.name"
+                    [bgClass]="application.colourClass"
+                    [icon]="application.icon"
+                    [modelSrcLink]="application.srcUrl"
+                    [modelInfoLink]="application.infoUrl"
+                    [modelInfoMessage]="application.infoMessage"
+                    [providerName]="application.providerName">
+                  </app-model-card>
+                }
+              </div>
+            </div>
+          }
+
+          <!-- Matching providers -->
+          @if (matchingProviders().length > 0) {
+            <div class="results-section">
+              <h3>
+                Providers
+                <span class="result-count">
+                  ({{ matchingProviders().length }})
+                </span>
+              </h3>
+              <div class="providers-grid">
+                @for (source of matchingProviders(); track source) {
+                  <app-provider-card
+                    [pInfoMessage]="source.infoMessage"
+                    [infoLink]="source.infoUrl"
+                    [bgClass]="source.colourClass"
+                    [icon]="source.icon"
+                    [count]="source.numberModels"
+                    [label]="source.name"
+                    [providerPath]="source.providerPath"
+                    [srcUrl]="source.models?.length === 1 ? source.models[0].srcUrl : ''">
+                  </app-provider-card>
+                }
+              </div>
+            </div>
+          }
+
+        } @else {
+          <!-- No matches -->
+          <div class="empty-state">
+            <h3>No results found</h3>
+            <p>
+              Try searching for a different application or provider.
+            </p>
+          </div>
+        }
       }
     </div>
-  </div>
+  </section>
+</div>

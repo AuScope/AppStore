@@ -1,20 +1,46 @@
-<nav class="navbar navbar-expand-lg fixed-top">
-    <span class="navbar-brand">
-        <a  href="http://www.auscope.org.au/">
-            <img id="org-logo" src="assets/images/auscope_single-colour-1.png" alt="AuScope Logo"/>
-        </a>
-        <span class="brand-title">&nbsp;AuScope Research App Store</span>
-        <span class="brand-attribution">Part of AVRE</span>
-    </span>
-    <ul class="nav ms-auto">
-        <li class="nav-item">
-            <a class="nav-link" [routerLink]="[homePath]"><i class="fa fa-home" aria-hidden="true"></i>&nbsp;Home</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" href="mailto:cg-admin@csiro.au?Subject=Auscope-App-Store">
-                <i class="fa fa-envelope" aria-hidden="true"></i>
-                &nbsp;Contact Us
+<nav class="navbar navbar-expand-md fixed-top app-navbar">
+    <div class="container-fluid navbar-container">
+        <!-- Branding -->
+        <div class="navbar-brand">
+            <a class="brand-logo" href="https://www.auscope.org.au/" aria-label="AuScope website">
+                <img id="org-logo" src="assets/images/auscope_single-colour-1.png" alt="AuScope" />
             </a>
-        </li>
-    </ul>
+            <div class="brand-text">
+                <span class="brand-title">
+                    AuScope Research App Store
+                </span>
+                <span class="brand-attribution">
+                    Part of AVRE
+                </span>
+            </div>
+        </div>
+
+        <!-- Mobile menu toggle -->
+        <button type="button" class="navbar-toggler" aria-label="Toggle navigation"
+            [attr.aria-expanded]="!isMenuCollapsed" aria-controls="appNavbarMenu"
+            (click)="isMenuCollapsed = !isMenuCollapsed">
+            <i class="fa" [class.fa-bars]="isMenuCollapsed" [class.fa-times]="!isMenuCollapsed" aria-hidden="true">
+            </i>
+        </button>
+
+        <!-- Navigation -->
+        <div id="appNavbarMenu" class="collapse navbar-collapse" [class.show]="!isMenuCollapsed">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" [routerLink]="[homePath]" (click)="isMenuCollapsed = true">
+                        <i class="fa fa-home" aria-hidden="true"></i>
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="mailto:cg-admin@csiro.au?Subject=Auscope-App-Store"
+                        (click)="isMenuCollapsed = true">
+                        <i class="fa fa-envelope" aria-hidden="true"></i>
+                        Contact Us
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
 </nav>

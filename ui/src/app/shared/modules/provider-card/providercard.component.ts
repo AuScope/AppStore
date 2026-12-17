@@ -50,13 +50,13 @@ export class ProviderCardComponent {
      * Navigates the browser to a new page to view the chosen model
      */
     public navigateToModel() {
-        window.open(this.srcUrl);
+        window.open(this.srcUrl, '_blank', 'noopener,noreferrer');
     }
 
     /**
      * Open up a window to more information about the provider
      */
     public openInfoLink() {
-        window.open(this.infoLink);
+        window.open(this.infoLink, '_blank', 'noopener,noreferrer');
     }
 }

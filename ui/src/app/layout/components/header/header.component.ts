@@ -19,6 +19,8 @@ export class HeaderComponent {
     // Used to go back to main page via "Home" icon
     homePath = '/';
 
+    isMenuCollapsed = true;
+
     constructor(private translate: TranslateService, public router: Router) {
 
         this.translate.addLangs(['en', 'fr', 'ur', 'es', 'it', 'fa', 'de', 'zh-CHS']);

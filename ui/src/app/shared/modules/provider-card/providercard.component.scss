@@ -1,38 +1,213 @@
 :host {
+    display: block;
+    height: 100%;
+    min-width: 0;
+}
+
+.provider-card {
     display: flex;
     flex-direction: column;
 
-    .btn-provider-light {
-        border-color: #ed5d4a;
-        color: #ed5d4a;
+    height: 100%;
+    min-width: 0;
+
+    padding: 1.5rem;
+
+    background-color: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+
+    &:hover {
+        border-color: #c7c5e5;
+        box-shadow: 0 8px 24px rgba(40, 37, 114, 0.1);
+        transform: translateY(-2px);
+    }
+}
+
+// Provider heading
+
+.provider-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    margin-bottom: 1.25rem;
+}
+
+.provider-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 52px;
+
+    width: 52px;
+    height: 52px;
+
+    background-color: #f1f0fa;
+    border-radius: 12px;
+
+    img {
+        display: block;
+
+        max-width: 40px;
+        max-height: 40px;
+
+        width: auto;
+        height: auto;
+
+        object-fit: contain;
+    }
+}
+
+.provider-title {
+    flex: 1;
+    min-width: 0;
+
+    margin: 0;
+
+    color: #282572;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+}
+
+// Description
+
+.provider-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.provider-description {
+    margin: 0;
+
+    color: #64748b;
+    font-size: 0.925rem;
+    line-height: 1.65;
+
+    overflow-wrap: anywhere;
+
+    // Limit description to four lines
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    overflow: hidden;
+}
+
+// Actions
+
+.provider-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    margin-top: 1.5rem;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+
+    width: 100%;
+    min-height: 42px;
+
+    padding: 0.625rem 1rem;
+
+    border-radius: 8px;
+
+    font-size: 0.9rem;
+    font-weight: 500;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+// Primary action
+
+.btn-browse {
+    color: #ffffff;
+    background-color: #282572;
+    border: 1px solid #282572;
+
+    &:hover {
+        color: #ffffff;
+        background-color: #37338c;
+        border-color: #37338c;
     }
 
-    .btn-provider-light:hover {
-        background-color: #ed5d4a;
-        color: rgb(242, 242, 241);
+    &:focus-visible {
+        outline: 3px solid #a5a2e8;
+        outline-offset: 2px;
+    }
+}
+
+// Launch action
+
+.btn-launch {
+    color: #357a24;
+    background-color: #ffffff;
+    border: 1px solid #75a866;
+
+    &:hover {
+        color: #ffffff;
+        background-color: #357a24;
+        border-color: #357a24;
     }
 
-    .btn-model-light {
-        border-color:   #598f39;
-        color:   #598f39;
+    &:focus-visible {
+        outline: 3px solid #9bd18b;
+        outline-offset: 2px;
+    }
+}
+
+// Reduced motion
+
+@media (prefers-reduced-motion: reduce) {
+
+    .provider-card,
+    .btn {
+        transition: none;
     }
 
-    .btn-model-light:hover {
-        background-color:   #598f39;
-        color: rgb(242, 242, 241);
+    .provider-card:hover {
+        transform: none;
+    }
+}
+
+// Small screens
+
+@media (max-width: 576px) {
+    .provider-card {
+        padding: 1.25rem;
     }
 
-    .icon-img {
-        max-width: 60px; max-height: 60px;
+    .provider-header {
+        gap: 0.75rem;
     }
 
-    .provider-info-row {
-        min-height: 100px;
-        display: flex;
-        width: 100%;
-    }
-
-    .provider-selection-row {
-        display: contents;
+    .provider-title {
+        font-size: 1rem;
     }
 }

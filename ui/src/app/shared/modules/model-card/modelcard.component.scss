@@ -1,28 +1,219 @@
 :host {
     display: block;
-    background-color: white;
-    margin: 10px;
-    padding: 1rem;
-    border-radius: 0.6em;
-    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    height: 100%;
+    min-width: 0;
 }
 
-.thumb-img {
-    max-width: 250px;
-    max-height: 250px;
-    display: block;
+.model-card {
+    display: flex;
+    flex-direction: column;
+
+    height: 100%;
+    min-width: 0;
+
+    padding: 1.5rem;
+
+    background-color: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+
+    &:hover {
+        border-color: #c7c5e5;
+        box-shadow: 0 8px 24px rgba(40, 37, 114, 0.1);
+        transform: translateY(-2px);
+    }
 }
 
-.view-link {
-    font-size: 20px;
+// Heading
+
+.model-header {
+    margin-bottom: 1rem;
 }
 
-.btn-model-light {
-    border-color:   #598f39;
-    color:   #598f39;
+.model-title {
+    margin: 0;
+
+    color: #282572;
+
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
 }
 
-.btn-model-light:hover {
-    background-color:   #598f39;
-    color: rgb(242, 242, 241);
+.provider-name {
+    margin-top: 0.35rem;
+
+    color: #64748b;
+    font-size: 0.85rem;
+}
+
+// Application image
+
+.model-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 120px;
+    margin-bottom: 1.25rem;
+
+    background-color: #f8fafc;
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    img {
+        display: block;
+
+        max-width: 100%;
+        max-height: 100px;
+
+        width: auto;
+        height: auto;
+
+        object-fit: contain;
+    }
+}
+
+// Description
+
+.model-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.model-description {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 0.925rem;
+    line-height: 1.65;
+
+    overflow-wrap: anywhere;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    overflow: hidden;
+}
+
+// Actions
+
+.model-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    margin-top: 1.5rem;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+
+    width: 100%;
+    min-height: 42px;
+
+    padding: 0.625rem 1rem;
+
+    border-radius: 8px;
+
+    font-size: 0.9rem;
+    font-weight: 500;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+// Primary launch button
+
+.btn-launch {
+    color: #ffffff;
+    background-color: #282572;
+    border: 1px solid #282572;
+
+    &:hover {
+        color: #ffffff;
+        background-color: #37338c;
+        border-color: #37338c;
+    }
+
+    &:focus-visible {
+        outline: 3px solid #a5a2e8;
+        outline-offset: 2px;
+    }
+}
+
+// Secondary information button
+
+.btn-info-link {
+    color: #282572;
+    background-color: #ffffff;
+    border: 1px solid #c7c5e5;
+
+    &:hover {
+        color: #282572;
+        background-color: #f1f0fa;
+        border-color: #282572;
+    }
+
+    &:focus-visible {
+        outline: 3px solid #a5a2e8;
+        outline-offset: 2px;
+    }
+}
+
+// Reduced motion
+
+@media (prefers-reduced-motion: reduce) {
+
+    .model-card,
+    .btn {
+        transition: none;
+    }
+
+    .model-card:hover {
+        transform: none;
+    }
+}
+
+// Small screens
+
+@media (max-width: 576px) {
+    .model-card {
+        padding: 1.25rem;
+    }
+
+    .model-title {
+        font-size: 1rem;
+    }
+
+    .model-image {
+        height: 100px;
+
+        img {
+            max-height: 80px;
+        }
+    }
 }
