@@ -39,7 +39,7 @@
                         "name": "AuScope Portal",
                         "icon": "DiscoveryPortal2.jpg",
                         "colourClass": "all",
-                        "srcUrl" : "http://portal.auscope.org.au/",
+                        "srcUrl" : "https://portal.auscope.org.au/",
                         "infoUrl": "",
                         "infoMessage": "A web-based interface for searching and accessing a vast treasure trove of data, information, imagery, services and applications."
                     }
@@ -74,7 +74,7 @@
                         "name": "AusPass",
                         "icon": "AVRE-AusPass.jpg",
                         "colourClass": "all",
-                        "srcUrl" : "http://auspass.edu.au/",
+                        "srcUrl" : "https://auspass.edu.au/",
                         "infoUrl": "",
                         "infoMessage": "AusPass is a service dedicated to the acquisition, management, and distribution of passive seismological data in Australia."
                     },
@@ -82,7 +82,7 @@
                         "name": "SENSI",
                         "icon": "SENSI_logo.jpg",
                         "colourClass": "all",
-                        "srcUrl" : "http://sensi.geoanalytics.group/",
+                        "srcUrl" : "https://sensi.geoanalytics.group/",
                         "infoUrl": "",
                         "infoMessage": "Seismic Network Design App for optimising seismic array design that is based on the analytical method called SENSI that has been developed by Tramelli et al. (2013), which is widely used around the world including the GipNet array deployed to monitor seismicity in the Gippsland region in Victoria, Australia."
                     },
@@ -107,7 +107,7 @@
                         "name": "AuScope 3d Geoscience Model Portal",
                         "icon": "3d-Geo-Models.jpg",
                         "colourClass": "all",
-                        "srcUrl" : "http://geomodels.auscope.org.au/",
+                        "srcUrl" : "https://geomodels.auscope.org.au/",
                         "infoUrl": "",
                         "infoMessage": "This website enables you to explore a wide range of geoscience models from all around Australia in 3D. The models are supported by links to other informative sources, namely AuScope Portal, Geoscience Australia, and the state and territory geoscience surveys' websites."
                     }
@@ -158,14 +158,14 @@
                         "name": "iEarth Software",
                         "icon": "iEarth-logo.png",
                         "colourClass": "all",
-                        "srcUrl" : "http://www.iearth.edu.au/codes/",
-                        "infoUrl": "http://www.iearth.edu.au/",
+                        "srcUrl" : "https://www.iearth.edu.au/codes/",
+                        "infoUrl": "https://www.iearth.edu.au/",
                         "infoMessage": "The AuScope inversion laboratory (2011-2014) (ilab) is a project to make advanced inference and data analysis software available to the geophysics community. Many of the codes have been developed specifically for iLab, with others contributed by the authors. Software provided here has been possible with development support from the AuScope-AGOS (2011-2014). The AuScope Inversion Laboratory is a component of the Australian Geophysical Observing system (AuScope-AGOS) funded through the Australian Federal Government’s Education Infrastructure Fund (EIF3)."
                     }
                 ],
                 "icon": "iEarth-logo.png",
                 "colourClass": "all",
-                "infoUrl": "http://www.iearth.edu.au/",
+                "infoUrl": "https://www.iearth.edu.au/",
                 "infoMessage": "iEarth is a collaborative group comprising scientists from academia, government, and industry"
             },
             "mate": {

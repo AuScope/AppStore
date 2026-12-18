@@ -1,6 +1,24 @@
 .models-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 1.25rem;
     align-items: stretch;
+    padding: 0 1.5rem 1.5rem;
+}
+
+.title-text {
+    color: #282572;
+    margin: 1.5rem 1.5rem 1.25rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .models-grid {
+        padding: 0 1rem 1rem;
+    }
+
+    .title-text {
+        margin: 1.25rem 1rem 1rem;
+    }
 }

@@ -1,25 +1,40 @@
-<div class="d-flex flex-column h-100">
-  <div class="row provider-info-row flex-grow-1">
-    <div class="col col-sm-3">
-      <img class="icon-img" src="assets/images/{{icon}}" alt="provider-icon"/>
+<article class="provider-card">
+    <!-- Provider heading -->
+    <div class="provider-header">
+        <div class="provider-icon">
+            <img [src]="'assets/images/' + icon" [alt]="label + ' icon'" />
+        </div>
+        <div class="provider-heading">
+            <h3 class="provider-title" [title]="label">
+                {{ label }}
+            </h3>
+            <span class="application-count">
+                {{ count }} {{ count === 1 ? 'application' : 'applications' }}
+            </span>
+
+        </div>
     </div>
-    <div class="col col-sm-9 ps-3">
-      <div class="d-block info-title">{{ label }}</div>
-      <div class="d-block info-txt">{{ pInfoMessage }}</div>
+
+    <!-- Provider description -->
+    <div class="provider-content">
+        @if (pInfoMessage) {
+        <p class="provider-description" [title]="pInfoMessage">
+            {{ pInfoMessage }}
+        </p>
+        }
     </div>
-  </div>
-  <div class="row provider-selection-row mt-auto d-flex justify-content-center">
-    @if (srcUrl !== '') {
-      <button type="button"
-              class="btn btn-avre btn-model-light bg-{{bgClass }} mb-0"
-              (click)="navigateToModel()">
-        Launch
-      </button>
-    }
-    <button type="button"
-            class="btn btn-avre btn-provider-light bg-{{ bgClass }}"
-            (click)="navigateToProvider(count)">
-      Find Out More
-    </button>
-  </div>
-</div>
+
+    <!-- Actions -->
+    <div class="provider-actions">
+        @if (srcUrl) {
+        <button type="button" class="btn btn-launch" (click)="navigateToModel()">
+            <i class="fa fa-external-link" aria-hidden="true"></i>
+            Launch
+        </button>
+        }
+        <button type="button" class="btn btn-browse" (click)="navigateToProvider(count)">
+            Browse applications
+            <i class="fa fa-arrow-right" aria-hidden="true"></i>
+        </button>
+    </div>
+</article>

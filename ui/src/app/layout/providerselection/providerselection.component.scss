@@ -1,91 +1,202 @@
-// Adjusting carousel to screen width
+:host {
+    display: block;
+}
 
-ngb-carousel img {
-    margin-left: 0%;
-    width: 100%;
-    height: 250px;
-  }
+// Introduction
+
+.app-intro {
+    background: linear-gradient(135deg,
+            #f0f0fa 0%,
+            #f8fafc 100%);
+
+    padding: 3rem 1.5rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.intro-content {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+
+    h1 {
+        color: #282572;
+        font-size: clamp(1.75rem, 3vw, 2.5rem);
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }
+
+    p {
+        color: #475569;
+        font-size: 1.05rem;
+        line-height: 1.7;
+        margin-bottom: 1.75rem;
+    }
+}
+
+// Search
+
+.search-container {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+
+    .fa-search {
+        position: absolute;
+        left: 1.25rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #64748b;
+        pointer-events: none;
+    }
+
+    input {
+        width: 100%;
+        height: 52px;
+        padding: 0.75rem 1rem 0.75rem 3rem;
+
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+
+        background-color: #fff;
+        color: #1e293b;
+
+        font-size: 1rem;
+
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+
+        transition:
+            border-color 0.2s ease,
+            box-shadow 0.2s ease;
+
+        &:focus {
+            border-color: #282572;
+            box-shadow: 0 0 0 3px rgba(40, 37, 114, 0.12);
+            outline: none;
+        }
+    }
+}
+
+// Applications
+
+.applications-section {
+    padding: 2rem 1.5rem;
+    background-color: #f8fafc;
+    min-height: 400px;
+}
+
+.applications-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    margin-bottom: 1.5rem;
+
+    h2 {
+        margin: 0;
+        color: #1e293b;
+        font-size: 1.5rem;
+        font-weight: 600;
+    }
+}
+
+.application-count {
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+// Existing provider grid
+
+.providers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,
+            minmax(min(100%, 280px), 1fr));
+    gap: 1.25rem;
+    align-items: stretch;
+}
+
+// Empty search results
+
+.empty-state {
+    padding: 4rem 1rem;
+    text-align: center;
+
+    h3 {
+        color: #334155;
+        font-size: 1.25rem;
+    }
+
+    p {
+        color: #64748b;
+    }
+}
+
+// Responsive adjustments
+
+@media (max-width: 768px) {
+    .app-intro {
+        padding: 2rem 1rem;
+    }
+
+    .applications-section {
+        padding: 1.5rem 1rem;
+    }
+
+    .intro-content p {
+        font-size: 0.95rem;
+    }
+}
+
 .card-border {
     border-bottom: grey 1px solid;
 }
 
 // Small devices (landscape phones, 576px and up)
 @media (min-width: 576px) {
-  ngb-carousel img {
-    margin-left: 0%;
-    width: 100%;
-    height: 250px;
-  }
-  .card-border {
-    border-bottom: grey 1px solid;
-  }
+    .card-border {
+        border-bottom: grey 1px solid;
+    }
 }
 
 // Medium devices (tablets, 768px and up)
 @media (min-width: 768px) {
-    ngb-carousel img {
-        margin-left: 5%;
-        width: 90%;
-        height: 270px;
-    }
     .card-border {
         border-bottom: grey 1px solid;
     }
- }
+}
 
 // Large devices (desktops, 992px and up)
 @media (min-width: 992px) {
-  ngb-carousel img {
-    margin-left: 10%;
-    width: 80%;
-    height: 290px;
-  }
-  .card-border {
-    border-bottom: none;
-  }
+    .card-border {
+        border-bottom: none;
+    }
 }
 
 // X-Large devices (large desktops, 1200px and up)
 @media (min-width: 1200px) {
-    ngb-carousel img {
-    margin-left: 15%;
-    width: 70%;
-    height: 300px;
-  }
-  .card-border {
-    border-bottom: none;
-  }
+    .card-border {
+        border-bottom: none;
+    }
 }
 
 // XX-Large devices (larger desktops, 1400px and up)
 @media (min-width: 1400px) {
-  ngb-carousel img {
-    margin-left: 20%;
-    width: 60%;
-    height: 300px;
-  }
-  .card-border {
-    border-bottom: none;
-  } 
-}
+    ngb-carousel img {
+        margin-left: 20%;
+        width: 60%;
+        height: 300px;
+    }
 
-// Text colour & font in carousel
-ngb-carousel div h3, p {
-    color: rgb(126, 217, 6);
-    font-weight: 900;
-}
-
-.providers-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1rem;
-    align-items: stretch;
+    .card-border {
+        border-bottom: none;
+    }
 }
 
 ::ng-deep {
     .carousel-control-prev-icon {
         background-image: url('/assets/images/left-arrow.svg');
     }
+
     .carousel-control-next-icon {
         background-image: url('/assets/images/right-arrow.svg');
     }
@@ -103,4 +214,74 @@ h2 {
 .title-text {
     color: #282572;
     margin-left: 0.7rem;
+}
+
+.results-section {
+    margin-bottom: 2.5rem;
+
+    h3 {
+        color: #282572;
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 1.25rem;
+    }
+}
+
+.result-count {
+    color: #64748b;
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+.models-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,
+            minmax(min(100%, 280px), 1fr));
+    gap: 1.25rem;
+    align-items: stretch;
+}
+
+// Hide the browser's native search clear button
+input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+// Custom search clear button
+.search-clear {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    padding: 0;
+
+    color: #64748b;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    &:hover {
+        color: #282572;
+        background-color: #f1f0fa;
+    }
+
+    &:focus-visible {
+        outline: 2px solid #282572;
+        outline-offset: 2px;
+    }
+}
+
+// Make room for the clear button
+input {
+    padding-right: 3rem;
 }
