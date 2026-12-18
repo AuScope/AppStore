@@ -153,12 +153,6 @@
 
 // Small devices (landscape phones, 576px and up)
 @media (min-width: 576px) {
-    ngb-carousel img {
-        margin-left: 0%;
-        width: 100%;
-        height: 250px;
-    }
-
     .card-border {
         border-bottom: grey 1px solid;
     }
@@ -166,12 +160,6 @@
 
 // Medium devices (tablets, 768px and up)
 @media (min-width: 768px) {
-    ngb-carousel img {
-        margin-left: 5%;
-        width: 90%;
-        height: 270px;
-    }
-
     .card-border {
         border-bottom: grey 1px solid;
     }
@@ -179,12 +167,6 @@
 
 // Large devices (desktops, 992px and up)
 @media (min-width: 992px) {
-    ngb-carousel img {
-        margin-left: 10%;
-        width: 80%;
-        height: 290px;
-    }
-
     .card-border {
         border-bottom: none;
     }
@@ -192,12 +174,6 @@
 
 // X-Large devices (large desktops, 1200px and up)
 @media (min-width: 1200px) {
-    ngb-carousel img {
-        margin-left: 15%;
-        width: 70%;
-        height: 300px;
-    }
-
     .card-border {
         border-bottom: none;
     }
@@ -214,20 +190,6 @@
     .card-border {
         border-bottom: none;
     }
-}
-
-// Text colour & font in carousel
-ngb-carousel div h3,
-p {
-    color: rgb(126, 217, 6);
-    font-weight: 900;
-}
-
-.providers-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1rem;
-    align-items: stretch;
 }
 
 ::ng-deep {
@@ -277,4 +239,49 @@ h2 {
             minmax(min(100%, 280px), 1fr));
     gap: 1.25rem;
     align-items: stretch;
+}
+
+// Hide the browser's native search clear button
+input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+// Custom search clear button
+.search-clear {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    padding: 0;
+
+    color: #64748b;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    &:hover {
+        color: #282572;
+        background-color: #f1f0fa;
+    }
+
+    &:focus-visible {
+        outline: 2px solid #282572;
+        outline-offset: 2px;
+    }
+}
+
+// Make room for the clear button
+input {
+    padding-right: 3rem;
 }

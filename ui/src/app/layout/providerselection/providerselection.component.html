@@ -12,13 +12,17 @@
         <div class="search-container">
           <i class="fa fa-search" aria-hidden="true"></i>
           <input
-            type="search"
             class="form-control"
             placeholder="Search applications and providers..."
             aria-label="Search applications and providers"
             [value]="searchTerm()"
             (input)="onSearch($event)"
           />
+        @if (searchTerm()) {
+          <button type="button" class="search-clear" aria-label="Clear search" (click)="clearSearch()">
+            <i class="fa fa-times" aria-hidden="true"></i>
+          </button>
+        }
         </div>
       </div>
     </div>
@@ -52,16 +56,9 @@
         </div>
 
       } @else {
-
         <!-- Search mode -->
         <div class="applications-heading">
           <h2>Search Results</h2>
-          <button
-            type="button"
-            class="btn btn-link"
-            (click)="clearSearch()">
-            Clear search
-          </button>
         </div>
 
         @if (hasSearchResults()) {
@@ -116,7 +113,6 @@
               </div>
             </div>
           }
-
         } @else {
           <!-- No matches -->
           <div class="empty-state">
